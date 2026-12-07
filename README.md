@@ -5,7 +5,7 @@ Ubuntu x86_64 VMware VM에서 Cline과 MCP로 pwnable 문제를 단계적으로 
 ## 1. GitHub 릴리스 파일 받기
 
 1. **Ubuntu VM의 브라우저**에서 [학생용 사전 릴리스 v0.1.0-rc1](https://github.com/fault2000/mcp-pwnable-student-kit/releases/tag/v0.1.0-rc1)을 엽니다.
-2. 페이지 아래쪽 **Assets**를 펼쳐 **`pwnlab-vm-kit.tar.gz`**를 클릭합니다. 저장 위치를 묻는다면 `~/Downloads`를 선택합니다.
+2. 릴리스 설명 아래로 내려가 **`pwnlab-vm-kit.tar.gz`라는 파일 이름을 클릭**합니다. 브라우저가 저장 위치를 물으면 `~/Downloads`를 선택합니다.
 3. VM 터미널에서 다운로드를 확인합니다.
 
 ```bash

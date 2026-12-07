@@ -2,18 +2,33 @@
 
 Ubuntu x86_64 VMware VM에서 Cline과 MCP로 pwnable 문제를 단계적으로 분석하는 실습 자료입니다. AI는 관찰과 검증 방향을 안내하고, 학생은 직접 풀이를 작성합니다.
 
-## 시작하기
+## 1. GitHub 릴리스 파일 받기
 
-1. 인터넷에 연결된 Ubuntu Desktop x86_64 VM과 sudo 권한이 있는 일반 계정을 준비합니다.
-2. [학생용 사전 릴리스 v0.1.0-rc1](https://github.com/fault2000/mcp-pwnable-student-kit/releases/tag/v0.1.0-rc1)의 **Assets**에서 `pwnlab-vm-kit.tar.gz`를 VM의 `~/Downloads`에 저장합니다.
-3. VM 터미널에서 다음 한 줄을 실행합니다. 첫 설치에는 Docker 이미지 빌드와 VS Code·Cline 다운로드로 시간이 걸립니다.
+1. **Ubuntu VM의 브라우저**에서 [학생용 사전 릴리스 v0.1.0-rc1](https://github.com/fault2000/mcp-pwnable-student-kit/releases/tag/v0.1.0-rc1)을 엽니다.
+2. 페이지 아래쪽 **Assets**를 펼쳐 **`pwnlab-vm-kit.tar.gz`**를 클릭합니다. 저장 위치를 묻는다면 `~/Downloads`를 선택합니다.
+3. VM 터미널에서 다운로드를 확인합니다.
+
+```bash
+ls -lh "$HOME/Downloads/pwnlab-vm-kit.tar.gz"
+```
+
+VM 브라우저에서 받기 어려우면 터미널에서 아래 명령으로 같은 릴리스 파일을 받을 수 있습니다.
+
+```bash
+sudo apt-get update && sudo apt-get install -y curl
+mkdir -p "$HOME/Downloads"
+curl -fL "https://github.com/fault2000/mcp-pwnable-student-kit/releases/download/v0.1.0-rc1/pwnlab-vm-kit.tar.gz" -o "$HOME/Downloads/pwnlab-vm-kit.tar.gz"
+```
+
+## 2. 설치
+
+인터넷 연결과 sudo 권한이 필요합니다. VM 터미널에서 다음 한 줄을 실행합니다. 첫 설치에는 Docker 이미지 빌드와 VS Code·Cline 다운로드로 시간이 걸립니다.
 
 ```bash
 install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME/Downloads/pwnlab-vm-kit.tar.gz" -C "$install_dir" && sudo PWNLAB_USER="$USER" bash "$install_dir/vm-kit/bootstrap.sh"
 ```
 
-4. 마지막에 `PASS: VM runtime is ready`가 나오면 애플리케이션 메뉴에서 **Pwn Lab**을 열고 Cline 모델 계정에 로그인합니다. **MCP Servers**에서 `pwn-server`를 확인하고 “`list_files`를 호출해 줘”라고 입력합니다.
-5. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
+마지막에 `PASS: VM runtime is ready`가 나오면 애플리케이션 메뉴에서 **Pwn Lab**을 열고 Cline 모델 계정에 로그인합니다. **MCP Servers**에서 `pwn-server`를 확인하고 “`list_files`를 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
 
 설치 오류가 나면 `pwnlab-doctor`의 `[FAIL]` 출력을 강사에게 보여 주세요. 설치를 다시 실행해도 기존 `~/pwnlab/workspace` 파일은 덮어쓰지 않습니다.
 

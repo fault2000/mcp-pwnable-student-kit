@@ -12,6 +12,7 @@ Ubuntu x86_64 VMware VM에서 Cline과 MCP로 pwnable 문제를 단계적으로 
 sed -i 's/docker build --progress=plain/docker build/' "$HOME/pwnlab-installer/vm-kit/provision.sh"
 sudo PWNLAB_USER="$USER" bash "$HOME/pwnlab-installer/vm-kit/bootstrap.sh"
 ```
+
 ## 0. VMware에 Ubuntu Desktop 설치
 
 VMware Workstation이 설치된 PC에서 시작합니다.
@@ -41,12 +42,13 @@ sudo apt-get update && sudo apt-get install -y curl
 mkdir -p "$HOME/Downloads"
 curl -fL "https://github.com/fault2000/mcp-pwnable-student-kit/releases/download/v0.1.0-rc1/pwnlab-vm-kit.tar.gz" -o "$HOME/Downloads/pwnlab-vm-kit.tar.gz"
 ```
+
 ## 2. 설치
 
 인터넷 연결과 sudo 권한이 필요합니다. VM 터미널에서 다음 한 줄을 실행합니다. 이 명령이 Docker(필요한 경우), VS Code, Cline 확장, `pwn-server` MCP 설정과 실습 파일을 자동으로 준비합니다. 첫 설치에는 다운로드와 Docker 이미지 빌드로 시간이 걸립니다.
 
 ```bash
-install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME/Downloads/pwnlab-vm-kit.tar.gz" -C "$install_dir" && sudo PWNLAB_USER="$USER" bash "$install_dir/vm-kit/bootstrap.sh"
+install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME/Downloads/pwnlab-vm-kit.tar.gz" -C "$install_dir" && sed -i 's/docker build --progress=plain/docker build/' "$install_dir/vm-kit/provision.sh" && sudo PWNLAB_USER="$USER" bash "$install_dir/vm-kit/bootstrap.sh"
 ```
 
 마지막에 `PASS: VM runtime is ready`가 나오면 애플리케이션 메뉴에서 **Pwn Lab**을 엽니다. 학생은 설치된 Cline에 수업용 모델 계정을 연결하고, **MCP Servers**에서 `pwn-server`를 확인한 뒤 “`list_files`를 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.

@@ -8,7 +8,7 @@ VMware Workstation이 설치된 PC에서 시작합니다.
 
 1. PC 브라우저에서 [Ubuntu 24.04 LTS 공식 이미지 목록](https://releases.ubuntu.com/24.04/)을 열고 이름에 `desktop-amd64.iso`가 들어간 Ubuntu Desktop 설치 이미지를 받습니다.
 2. VMware Workstation에서 **Create a New Virtual Machine → Typical → Installer disc image file (.iso)** 순서로 선택하고 받은 ISO를 지정합니다. 운영체제 선택 화면이 나오면 **Linux / Ubuntu 64-bit**를 고릅니다.
-3. VM 하드웨어를 **CPU 2개, RAM 6GB 권장(여유가 있으면 8GB), 가상 디스크 40GB 이상, 네트워크 NAT**로 설정합니다.
+3. VM 하드웨어를 **가상 CPU 2개, RAM 6GB 권장(여유가 있으면 8GB), 가상 디스크 40GB 이상, 네트워크 NAT**로 설정합니다.
 4. VM을 켜서 Ubuntu 설치 안내를 따릅니다. 새 VM의 가상 디스크에 설치하고 일반 사용자 이름과 암호를 만든 뒤 재시작·로그인합니다.
 5. Ubuntu VM에서 터미널을 열고 `uname -m`의 결과가 `x86_64`인지 확인합니다. VM 브라우저에서 GitHub 페이지가 열리는지도 확인합니다.
 

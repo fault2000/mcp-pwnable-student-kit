@@ -13,24 +13,24 @@ VMware Workstation이 설치된 PC에서 시작합니다.
 5. Ubuntu VM에서 터미널을 열고 `uname -m`의 결과가 `x86_64`인지 확인합니다. VM 브라우저에서 GitHub 페이지가 열리는지도 확인합니다.
 
 아래 GitHub 다운로드와 설치 명령은 **Ubuntu VM 안에서** 진행합니다.
-## 1. GitHub 릴리스 파일 받기
+## 1. GitHub에서 실습 파일 받기
 
-1. **Ubuntu VM의 브라우저**에서 [학생용 사전 릴리스 v0.1.0-rc1](https://github.com/fault2000/mcp-pwnable-student-kit/releases/tag/v0.1.0-rc1)을 엽니다.
-2. 릴리스 설명 아래로 내려가 **`pwnlab-vm-kit.tar.gz`라는 파일 이름을 클릭**합니다. 브라우저가 저장 위치를 물으면 `~/Downloads`를 선택합니다.
-3. VM 터미널에서 다운로드를 확인합니다.
+1. **Ubuntu VM의 브라우저**에서 [pwnlab-vm-kit.tar.gz 바로 다운로드](https://github.com/fault2000/mcp-pwnable-student-kit/releases/download/v0.1.0-rc1/pwnlab-vm-kit.tar.gz)를 엽니다.
+2. 브라우저가 저장 위치를 물으면 `~/Downloads`를 선택합니다. VM 터미널에서 파일이 있는지 확인합니다.
 
 ```bash
 ls -lh "$HOME/Downloads/pwnlab-vm-kit.tar.gz"
 ```
 
-VM 브라우저에서 받기 어려우면 터미널에서 아래 명령으로 같은 릴리스 파일을 받을 수 있습니다.
+파일의 버전·설명·SHA-256은 [v0.1.0-rc1 릴리스 페이지](https://github.com/fault2000/mcp-pwnable-student-kit/releases/tag/v0.1.0-rc1)에서 확인할 수 있습니다.
+
+VM 브라우저에서 받기 어려우면 터미널에서 아래 명령으로 같은 파일을 받을 수 있습니다.
 
 ```bash
 sudo apt-get update && sudo apt-get install -y curl
 mkdir -p "$HOME/Downloads"
 curl -fL "https://github.com/fault2000/mcp-pwnable-student-kit/releases/download/v0.1.0-rc1/pwnlab-vm-kit.tar.gz" -o "$HOME/Downloads/pwnlab-vm-kit.tar.gz"
 ```
-
 ## 2. 설치
 
 인터넷 연결과 sudo 권한이 필요합니다. VM 터미널에서 다음 한 줄을 실행합니다. 이 명령이 Docker(필요한 경우), VS Code, Cline 확장, `pwn-server` MCP 설정과 실습 파일을 자동으로 준비합니다. 첫 설치에는 다운로드와 Docker 이미지 빌드로 시간이 걸립니다.

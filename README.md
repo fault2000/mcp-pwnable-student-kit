@@ -13,6 +13,8 @@ sed -i 's/docker build --progress=plain/docker build/' "$HOME/pwnlab-installer/v
 sudo PWNLAB_USER="$USER" bash "$HOME/pwnlab-installer/vm-kit/bootstrap.sh"
 ```
 
+**rc2의 MCP 첫 호출 주의:** Cline이 `list_files`의 선택 인자에 `None`을 보내면 `/workspace/None` 오류가 날 수 있습니다. 현재 rc2에서는 “`pwn-server`의 `list_files`를 `subdir="."`로 호출해 줘”라고 입력하세요. `.`은 실습 폴더의 최상위입니다. 수정 배포본을 준비 중입니다.
+
 ## 0. VMware에 Ubuntu Desktop 설치
 
 VMware Workstation이 설치된 PC에서 시작합니다.
@@ -54,7 +56,7 @@ install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME
 
 설치 끝에 `PASS: VM runtime is ready`가 나와도 **Ubuntu에서 로그아웃했다가 다시 로그인하세요(또는 VM을 재부팅하세요).** Docker 그룹 권한이 새 로그인 세션에 적용되어야 Cline이 MCP 컨테이너를 실행할 수 있습니다. 재로그인한 뒤 애플리케이션 메뉴에서 **Pwn Lab**을 엽니다.
 
-VS Code에서 Cline을 활성화하고 수업용 모델의 API 키를 설정합니다. **MCP Servers**에서 `pwn-server`를 확인한 뒤 “`list_files`를 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
+VS Code에서 Cline을 활성화하고 수업용 모델의 API 키를 설정합니다. **MCP Servers**에서 `pwn-server`를 확인한 뒤 “`list_files`를 `subdir="."`로 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
 
 Cline의 `pwn-server`에 `MCP error -32000: Connection closed`가 표시되면 VM 터미널에서 `id -nG`와 `docker ps`를 확인하세요. `docker` 그룹이 없거나 권한 오류라면 로그아웃 후 다시 로그인하고 Cline에서 **Retry Connection**을 누르세요. 계속 실패하면 `python3 /opt/pwnlab/check_mcp.py /usr/local/bin/pwnlab-mcp`의 마지막 오류를 강사에게 보여 주세요.
 

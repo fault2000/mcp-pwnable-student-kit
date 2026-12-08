@@ -2,6 +2,16 @@
 
 Ubuntu x86_64 VMware VM에서 Cline과 MCP로 pwnable 문제를 단계적으로 분석하는 실습 자료입니다. AI는 관찰과 검증 방향을 안내하고, 학생은 직접 풀이를 작성합니다.
 
+## 현재 rc1 설치 오류
+
+현재 공개된 `v0.1.0-rc1`은 Ubuntu의 Docker 기본 빌더에서 `docker build --progress=plain` 옵션 때문에 `unknown flag: --progress`로 중단됩니다. 수정된 rc2 압축본은 **아직 GitHub에 게시되지 않았습니다.**
+
+이미 rc1을 받아 설치가 이 단계에서 멈췄다면 Ubuntu VM 터미널에서 다음 두 줄을 실행해 이어갈 수 있습니다. Docker를 다시 설치할 필요는 없습니다.
+
+```bash
+sed -i 's/docker build --progress=plain/docker build/' "$HOME/pwnlab-installer/vm-kit/provision.sh"
+sudo PWNLAB_USER="$USER" bash "$HOME/pwnlab-installer/vm-kit/bootstrap.sh"
+```
 ## 0. VMware에 Ubuntu Desktop 설치
 
 VMware Workstation이 설치된 PC에서 시작합니다.

@@ -52,7 +52,11 @@ curl -fL "https://github.com/fault2000/mcp-pwnable-student-kit/releases/download
 install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME/Downloads/pwnlab-vm-kit.tar.gz" -C "$install_dir" && sudo PWNLAB_USER="$USER" bash "$install_dir/vm-kit/bootstrap.sh"
 ```
 
-마지막에 `PASS: VM runtime is ready`가 나오면 애플리케이션 메뉴에서 **Pwn Lab**을 엽니다. 학생은 설치된 Cline에 수업용 모델 계정을 연결하고, **MCP Servers**에서 `pwn-server`를 확인한 뒤 “`list_files`를 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
+**첫 설치 후 Ubuntu에서 로그아웃했다가 다시 로그인하세요(또는 VM을 재부팅하세요).** Docker 그룹 권한이 새 로그인 세션에 적용된 다음 애플리케이션 메뉴에서 **Pwn Lab**을 엽니다. 설치 마지막의 `PASS`는 기존 GUI 세션의 Docker 권한까지 확인한 결과는 아닙니다.
+
+애플리케이션 메뉴에서 **Pwn Lab**을 엽니다. 학생은 설치된 Cline에 수업용 모델 계정을 연결하고, **MCP Servers**에서 `pwn-server`를 확인한 뒤 “`list_files`를 호출해 줘”라고 입력합니다. `~/pwnlab/START_HERE.md`와 `~/pwnlab/workspace/WORKBOOK.md`를 순서대로 읽습니다. 실습 순서는 **BOF → unlink**입니다.
+
+Cline의 `pwn-server`에 `MCP error -32000: Connection closed`가 표시되면 VM 터미널에서 `id -nG`와 `docker ps`를 확인하세요. `docker` 그룹이 없거나 권한 오류라면 로그아웃 후 다시 로그인하고 Cline에서 **Retry Connection**을 누르세요. 계속 실패하면 `python3 /opt/pwnlab/check_mcp.py /usr/local/bin/pwnlab-mcp`의 마지막 오류를 강사에게 보여 주세요.
 
 설치 오류가 나면 `pwnlab-doctor`의 `[FAIL]` 출력을 강사에게 보여 주세요. 설치를 다시 실행해도 기존 `~/pwnlab/workspace` 파일은 덮어쓰지 않습니다.
 

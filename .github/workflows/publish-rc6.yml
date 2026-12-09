@@ -1,0 +1,24 @@
+name: Publish rc6 student kit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/v0.1.0-rc6/**'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify archive checksum
+        run: echo '83C684435386E83571143F868D5C06C8E24106DBF2BF4C1BBEB4641108EC2F70  releases/v0.1.0-rc6/pwnlab-vm-kit.tar.gz' | sha256sum -c -
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0-rc6 releases/v0.1.0-rc6/pwnlab-vm-kit.tar.gz \
+            --target main \
+            --title '학생용 VMware 실습 키트 v0.1.0-rc6' \
+            --notes-file releases/v0.1.0-rc6/RELEASE_NOTES.md \
+            --prerelease

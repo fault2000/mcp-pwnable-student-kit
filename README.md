@@ -4,7 +4,7 @@ Ubuntu x86_64 VMware VM에서 Cline과 MCP로 pwnable 문제를 단계적으로 
 
 ## 현재 배포: v0.1.0
 
-v0.1.0은 rc6과 동일한 설치 압축본을 정식 버전으로 게시한 것입니다. VM의 일반 Python에서 pwntools를 사용해 외부 CTF 서버용 스크립트를 실행할 수 있습니다.
+v0.1.0 설치기는 처음 세팅할 때 Ubuntu VM에 `python3-venv`를 설치합니다. 이전 압축본으로 설치했다면 새 압축본을 내려받고 아래 설치 명령을 다시 실행하세요. VM의 일반 Python에서 pwntools를 사용해 외부 CTF 서버용 스크립트를 실행할 수 있습니다.
 
 이미 rc1 설치가 `unknown flag: --progress`에서 멈췄다면 Ubuntu VM 터미널에서 다음 두 줄을 실행해 이어갈 수 있습니다. Docker를 다시 설치할 필요는 없습니다.
 
@@ -70,8 +70,8 @@ Cline의 `pwn-server`에 `MCP error -32000: Connection closed`가 표시되면 V
 
 ## 배포 상태
 
-이 버전은 **정식 릴리스**입니다. rc6과 동일한 압축본의 30개 파일과 VM용 pwntools 설치 단계, 풀이·강사용 파일 제외 여부를 확인했습니다. 깨끗한 새 Ubuntu VM에서 전체 설치를 다시 실행한 결과까지 검증한 것은 아닙니다.
+이 버전은 **정식 릴리스**입니다. 기존 압축본과 비교해 30개 파일 중 VM 호스트의 패키지 설치 스크립트 한 개가 바뀌었습니다. 패키지 설치 여부에 따른 분기와 압축본 체크섬을 확인했습니다. 깨끗한 새 Ubuntu VM에서 전체 설치를 다시 실행한 결과까지 검증한 것은 아닙니다.
 
-`pwnlab-vm-kit.tar.gz` SHA-256: `83C684435386E83571143F868D5C06C8E24106DBF2BF4C1BBEB4641108EC2F70`
+`pwnlab-vm-kit.tar.gz` SHA-256: `8E6D039AB20E1C84EF4951DD60255CA397BC076B9065225475B58514FCE6AED3`
 
 문제 출처: [pwnable.kr](https://pwnable.kr/) · [공식 unlink 배포 파일](https://pwnable.kr/downloads/unlink.zip). 이 수업은 VM 안의 로컬 분석과 재현을 목표로 합니다.

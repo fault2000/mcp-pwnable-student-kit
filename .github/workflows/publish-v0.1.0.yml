@@ -6,19 +6,38 @@ on:
       - 'releases/v0.1.0/**'
 permissions:
   contents: write
+concurrency:
+  group: publish-v0.1.0-student-kit
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Verify archive checksum
-        run: echo '83C684435386E83571143F868D5C06C8E24106DBF2BF4C1BBEB4641108EC2F70  releases/v0.1.0/pwnlab-vm-kit.tar.gz' | sha256sum -c -
+        run: echo '8E6D039AB20E1C84EF4951DD60255CA397BC076B9065225475B58514FCE6AED3  releases/v0.1.0/pwnlab-vm-kit.tar.gz' | sha256sum -c -
       - name: Publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0 releases/v0.1.0/pwnlab-vm-kit.tar.gz \
-            --target main \
-            --title '학생용 VMware 실습 키트 v0.1.0' \
-            --notes-file releases/v0.1.0/RELEASE_NOTES.md \
-            --latest
+          set -euo pipefail
+          tag=v0.1.0
+          file=pwnlab-vm-kit.tar.gz
+          directory=releases/v0.1.0
+          archive="$directory/$file"
+          notes="$directory/RELEASE_NOTES.md"
+
+          if gh release view "$tag" >/dev/null; then
+            previous=$(mktemp -d)
+            gh release download "$tag" --pattern "$file" --dir "$previous"
+            if ! cmp -s "$previous/$file" "$archive"; then
+              if ! gh release upload "$tag" "$archive" --clobber; then
+                gh release upload "$tag" "$previous/$file" --clobber
+                exit 1
+              fi
+            fi
+            gh release edit "$tag" --notes-file "$notes"
+          else
+            gh release create "$tag" "$archive" --target main \
+              --title '학생용 VMware 실습 키트 v0.1.0' --notes-file "$notes" --latest
+          fi

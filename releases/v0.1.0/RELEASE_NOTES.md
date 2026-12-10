@@ -1,6 +1,6 @@
 # 학생용 VMware 실습 키트 v0.1.0
 
-rc6 설치 압축본을 변경 없이 정식 버전으로 게시합니다. 기존 rc6은 사전 릴리스 이력으로 남깁니다.
+Ubuntu VM용 설치기를 갱신했습니다. 처음 세팅할 때 확장 실습의 Python 가상환경에 필요한 `python3-venv`를 자동으로 설치합니다. 이미 설치한 VM에서는 새 압축본을 받아 아래 설치 명령을 다시 실행하면 됩니다.
 
 ## 포함 내용
 
@@ -18,9 +18,8 @@ install_dir="$HOME/pwnlab-installer"; mkdir -p "$install_dir" && tar -xzf "$HOME
 
 설치 후 Ubuntu에서 다시 로그인하거나 재부팅하여 Docker 그룹 권한을 적용합니다. 원격 CTF 스크립트는 `workspace/`에 두어도 되지만, 네트워크가 차단된 컨테이너 밖의 VM 터미널에서 `python3 ~/pwnlab/workspace/solve.py`로 실행합니다.
 
-SHA-256 (`pwnlab-vm-kit.tar.gz`): `83C684435386E83571143F868D5C06C8E24106DBF2BF4C1BBEB4641108EC2F70`
+SHA-256 (`pwnlab-vm-kit.tar.gz`): `8E6D039AB20E1C84EF4951DD60255CA397BC076B9065225475B58514FCE6AED3`
 
 ## 검증 범위
 
-rc6과 동일한 30개 파일의 압축본을 사용합니다. 풀이·강사용 파일이 제외된 것과 설치 스크립트 문법·압축본 체크섬을 확인했습니다. 새 Ubuntu VM에서 전체 설치를 다시 실행한 결과까지 이 릴리스의 검증으로 주장하지는 않습니다.
-
+압축본에는 기존과 같은 30개 파일이 들어 있습니다. `vm-kit/provision.sh`만 변경했습니다. 풀이·강사용 파일이 제외된 것과 설치 스크립트 문법·압축본 체크섬을 확인했습니다. 새 Ubuntu VM에서 전체 설치를 다시 실행한 결과까지 이 릴리스의 검증으로 주장하지는 않습니다.
